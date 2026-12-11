@@ -1,0 +1,30 @@
+# Restlos – TrueNAS Custom App (Apps → Discover Apps → ⋮ → Install via YAML)
+# Pfade anpassen, siehe README.md, Abschnitt „Installation“.
+services:
+  restlos:
+    image: python:3.13-alpine
+    container_name: restlos
+    command: ["python", "/app/server.py"]
+    user: "568:568"                      # TrueNAS-Standardbenutzer "apps"
+    restart: unless-stopped
+    ports:
+      - "8095:8080"                      # Aufruf: http://<truenas-ip>:8095
+    environment:
+      RESTLOS_DB: /data/restlos.db
+      # Bring! über Home Assistant (optional):
+      # HA_URL: http://<ha-ip>:8123
+      # BRING_ENTITY: todo.<bring-liste>
+      TZ: Europe/Berlin
+    # env_file: /pfad/ausserhalb/des/repos/restlos.env   # enthält HA_TOKEN=…
+    volumes:
+      - /mnt/<pool>/restlos/app:/app:ro          # Code aus dem Repo (nur lesend) – anpassen
+      - /mnt/<pool>/apps/restlos:/data           # Datenbank – anpassen
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/api/config',timeout=3)"]
+      interval: 60s
+      timeout: 5s
+      retries: 3

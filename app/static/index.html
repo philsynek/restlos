@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#2f6b4f">
+  <title>Restlos</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top no-print">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>Restlos</h1>
+        <p>Was kochen wir nächste Woche?</p>
+      </div>
+    </div>
+    <nav>
+      <button data-tab="woche" class="active">Woche</button>
+      <button data-tab="gerichte">Gerichte</button>
+      <button data-tab="einkauf">Einkauf</button>
+      <button data-tab="statistik">Statistik</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Wochenplan -->
+    <section id="woche" class="tab active">
+      <div class="toolbar no-print">
+        <label>Woche ab <input type="date" id="weekStart"></label>
+        <span class="spacer"></span>
+        <button id="btnRandom" class="secondary">🎲 Leere Tage füllen</button>
+        <button id="btnPrintWeek" class="secondary">🖨 Wochenplan drucken</button>
+        <button id="btnReset" class="danger">Board zurücksetzen</button>
+      </div>
+      <h2 class="print-only" id="printWeekTitle"></h2>
+      <ol id="days" class="days"></ol>
+    </section>
+
+    <!-- Gerichte -->
+    <section id="gerichte" class="tab">
+      <div class="toolbar no-print">
+        <button id="btnNewDish">＋ Neues Gericht</button>
+        <span class="spacer"></span>
+        <button id="btnPrintCards" class="secondary">🖨 Karten drucken</button>
+      </div>
+      <form id="dishForm" class="card form hidden no-print" autocomplete="off">
+        <h3 id="dishFormTitle">Neues Gericht</h3>
+        <label>Name <input name="name" required maxlength="60"></label>
+        <label>Einkauf <small>(kommagetrennt, nur was ihr üblicherweise dafür kauft)</small>
+          <input name="ingredients" placeholder="Hackfleisch, Fix Bolognese"></label>
+        <label>Hinterlässt Reste <small>(kommagetrennt)</small>
+          <input name="leaves" list="leftoverList" placeholder="Bolognese, Nudeln"></label>
+        <label>Verwertet Reste vom Vortag <small>(kommagetrennt)</small>
+          <input name="uses" list="leftoverList" placeholder="Brokkoli"></label>
+        <label>Notiz <small>(erscheint im Wochenplan und auf der Karte)</small>
+          <input name="note" maxlength="300" placeholder="z. B. Teig 1 h vorher rausnehmen"></label>
+        <datalist id="leftoverList"></datalist>
+        <div class="row">
+          <button type="submit">Speichern</button>
+          <button type="button" id="btnCancelDish" class="secondary">Abbrechen</button>
+          <span class="spacer"></span>
+          <button type="button" id="btnDeleteDish" class="danger hidden">Löschen</button>
+        </div>
+      </form>
+      <ul id="dishList" class="dish-list no-print"></ul>
+      <div id="printCards" class="print-only"></div>
+    </section>
+
+    <!-- Einkauf -->
+    <section id="einkauf" class="tab">
+      <p class="hint no-print">Haken entfernen bei allem, was schon da ist.</p>
+      <ul id="shopList" class="shop-list"></ul>
+      <div class="toolbar no-print">
+        <button id="btnSendBring">An Bring! senden</button>
+        <span id="bringInfo" class="muted"></span>
+      </div>
+    </section>
+
+    <!-- Statistik -->
+    <section id="statistik" class="tab">
+      <div id="statsBox"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
