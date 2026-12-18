@@ -8,8 +8,8 @@ Schlanker, selbst gehosteter Essensplaner fürs Mittagessen. Der Wochenplan (Mo�
 |---|---|
 | Woche | Gericht pro Tag wählen. Gerichte, die die Reste vom Vortag verwerten, stehen oben („♻ Passt zu Resten“). Am Vortag erscheint der Hinweis „👉 Mehr kochen: morgen Lasagne“. „Leere Tage füllen“ wählt per Zufall und bevorzugt Ketten und lange nicht Gekochtes. |
 | Board zurücksetzen | Archiviert die Woche für die Statistik, leert den Plan und springt zur nächsten Woche. Wird dieselbe Woche zweimal zurückgesetzt, ersetzt der neue Archiveintrag den alten. |
-| Gerichte | Anlegen, ändern, löschen. Pro Gericht: Einkauf, hinterlässt Reste, verwertet Reste, Notiz. |
-| Einkauf | Zutaten der Woche, zusammengefasst als Checkliste. Abgewählt wird, was schon da ist; das Kästchen „Alle“ oben hakt alle Zutaten an oder ab. Der Rest geht an Bring!, mit „für Bolognese, Lasagne“ als Spezifikation. |
+| Gerichte | Anlegen, ändern, löschen. Pro Gericht: Einkauf, hinterlässt Reste, verwertet Reste, Notiz. Details zu einer Zutat stehen in Klammern dahinter, z. B. `Sahne (vegan)` oder `Hackfleisch (gemischt)`. |
+| Einkauf | Zutaten der Woche, zusammengefasst als Checkliste. Abgewählt wird, was schon da ist; das Kästchen „Alle“ oben hakt alle Zutaten an oder ab. Der Rest geht an Bring!. Zutaten mit gleichem Namen werden zusammengefasst, die Details aus den Klammern und die Anzahl kommen als Spezifikation mit (z. B. „Sahne“ mit „vegan, 3×“). Die Gerichte stehen nur in der App („für Bolognese, Lasagne“). |
 | Drucken | Wochenplan als A4 und Karten im Visitenkartenformat (85 × 55 mm, 10 pro A4, Rückseite mit Einkaufsliste; Duplex über die lange Kante). |
 | Statistik | Verlauf der archivierten Wochen mit Löschen (z. B. Testwochen), Wochen, Mittagessen, Reste-Quote, wie oft und wann zuletzt pro Gericht, häufigste Einkäufe. Grundlage ist das Archiv: Als gekocht zählt, was im Plan stand. |
 
@@ -57,7 +57,7 @@ Ohne HA-Konfiguration läuft alles außer „An Bring! senden“.
 
 ## Update
 
-`git pull` im Repo, danach die App **immer neu starten**: Die Oberfläche ist sofort neu, der Server erst nach dem Neustart. Die Datenbank bleibt dabei erhalten; das Schema wird beim Start angelegt, falls es fehlt.
+`git pull` im Repo, danach die App **immer neu starten**: Die Oberfläche ist sofort neu, der Server erst nach dem Neustart. Die Datenbank bleibt dabei erhalten; das Schema wird beim Start angelegt, falls es fehlt. Die Oberfläche wird mit `Cache-Control: no-cache` ausgeliefert, damit Browser nach einem Update nicht die alte Fassung zeigen. Normales Neuladen reicht.
 
 ## Backup
 

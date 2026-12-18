@@ -269,18 +269,34 @@ function renderCards() {
 
 // ---------- Einkauf
 
+// „Hackfleisch (gemischt)“ → Name „Hackfleisch“, Detail „gemischt“ (Detail geht als Beschreibung an Bring!)
+function splitIngredient(x) {
+  const m = x.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  return m && m[1].trim() ? { name: m[1].trim(), detail: m[2].trim() } : { name: x.trim(), detail: "" };
+}
+
 function shopItems() {
   const map = new Map();
   state.plan.days.forEach((id) => {
     const d = byId(id);
     if (!d) return;
     for (const x of d.ingredients) {
-      const e = map.get(lc(x)) || { name: x, dishes: [] };
+      const { name, detail } = splitIngredient(x);
+      const e = map.get(lc(name)) || { name, details: [], dishes: [] };
+      for (const t of detail.split(",").map((s) => s.trim()).filter(Boolean))
+        if (!e.details.some((u) => lc(u) === lc(t))) e.details.push(t);
       e.dishes.push(d.name);
-      map.set(lc(x), e);
+      map.set(lc(name), e);
     }
   });
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, "de"));
+}
+
+// Beschreibung für Bring!: Details und Anzahl, z. B. „vegan, 3×“
+function bringDescription(it) {
+  const parts = [...it.details];
+  if (it.dishes.length > 1) parts.push(`${it.dishes.length}×`);
+  return parts.join(", ");
 }
 
 function renderShop() {
@@ -296,7 +312,7 @@ function renderShop() {
   items.forEach((it, i) => list.append(el("li", {},
     el("label", {},
       el("input", { type: "checkbox", checked: true, "data-i": i, onchange: syncShopAll }),
-      el("span", {}, it.name + (it.dishes.length > 1 ? ` (${it.dishes.length}×)` : "")),
+      el("span", {}, it.name + (bringDescription(it) ? ` (${bringDescription(it)})` : "")),
       el("small", { class: "muted" }, " für " + [...new Set(it.dishes)].join(", ")),
     ))));
   const ok = state.config.bring;
@@ -327,7 +343,7 @@ async function sendBring() {
   btn.disabled = true;
   try {
     const r = await api("POST", "/api/bring", {
-      items: chosen.map((it) => ({ name: it.name, description: [...new Set(it.dishes)].join(", ") })),
+      items: chosen.map((it) => ({ name: it.name, description: bringDescription(it) })),
     });
     if (r.failed.length) toast(`${r.sent.length} gesendet, Fehler bei: ${r.failed.map((f) => f.name).join(", ")}`, true);
     else toast(`${r.sent.length} Zutaten an Bring! gesendet`);

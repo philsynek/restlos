@@ -39,7 +39,7 @@ SEED_DISHES = [
     ("Bolognese", ["Hackfleisch", "Fix Bolognese"], ["Bolognese", "Nudeln"], []),
     ("Lasagne", ["Hackfleisch", "Lasagneplatten"], [], ["Bolognese"]),
     ("KaBroFi", ["Kartoffeln", "Brokkoli", "Fischstäbchen"], ["Kartoffeln", "Brokkoli"], []),
-    ("Pizza", ["Fertigteig", "Fix Napoli", "Schinken", "Salami"], [], ["Brokkoli"]),
+    ("Pizza", ["Pizzateig", "Fix Napoli", "Schinken", "Salami"], [], ["Brokkoli"]),
 ]
 
 
@@ -295,6 +295,9 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
+        if not self.path.startswith("/api/"):
+            # Oberfläche bei jedem Aufruf prüfen lassen (sonst bleibt nach Updates die alte Fassung im Browser)
+            self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
     def send_json(self, data, status=HTTPStatus.OK):
