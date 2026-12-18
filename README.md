@@ -9,7 +9,7 @@ Schlanker, selbst gehosteter Essensplaner fürs Mittagessen. Der Wochenplan (Mo�
 | Woche | Gericht pro Tag wählen. Gerichte, die die Reste vom Vortag verwerten, stehen oben („♻ Passt zu Resten“). Am Vortag erscheint der Hinweis „👉 Mehr kochen: morgen Lasagne“. „Leere Tage füllen“ wählt per Zufall und bevorzugt Ketten und lange nicht Gekochtes. |
 | Board zurücksetzen | Archiviert die Woche für die Statistik, leert den Plan und springt zur nächsten Woche. Wird dieselbe Woche zweimal zurückgesetzt, ersetzt der neue Archiveintrag den alten. |
 | Gerichte | Anlegen, ändern, löschen. Pro Gericht: Einkauf, hinterlässt Reste, verwertet Reste, Notiz. |
-| Einkauf | Zutaten der Woche, zusammengefasst als Checkliste. Abgewählt wird, was schon da ist. Der Rest geht an Bring!, mit „für Bolognese, Lasagne“ als Spezifikation. |
+| Einkauf | Zutaten der Woche, zusammengefasst als Checkliste. Abgewählt wird, was schon da ist; das Kästchen „Alle“ oben hakt alle Zutaten an oder ab. Der Rest geht an Bring!, mit „für Bolognese, Lasagne“ als Spezifikation. |
 | Drucken | Wochenplan als A4 und Karten im Visitenkartenformat (85 × 55 mm, 10 pro A4, Rückseite mit Einkaufsliste; Duplex über die lange Kante). |
 | Statistik | Verlauf der archivierten Wochen mit Löschen (z. B. Testwochen), Wochen, Mittagessen, Reste-Quote, wie oft und wann zuletzt pro Gericht, häufigste Einkäufe. Grundlage ist das Archiv: Als gekocht zählt, was im Plan stand. |
 

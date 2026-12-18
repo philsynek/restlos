@@ -54,6 +54,7 @@ small, .muted { color: var(--muted); }
 .shop-list li { border-bottom: 1px solid var(--line); }
 .shop-list li:last-child { border: 0; }
 .shop-list label { display: flex; gap: 12px; align-items: center; padding: 12px 14px; margin: 0; cursor: pointer; }
+.shop-list li.shop-all { border-bottom-width: 2px; font-weight: 600; }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; color: var(--muted); }

@@ -288,9 +288,14 @@ function renderShop() {
   const list = $("#shopList");
   list.replaceChildren();
   if (!items.length) list.append(el("li", { class: "muted" }, "Noch nichts geplant."));
+  else list.append(el("li", { class: "shop-all" },
+    el("label", {},
+      el("input", { type: "checkbox", checked: true, id: "shopAll", onchange: toggleShopAll }),
+      el("span", {}, "Alle"),
+    )));
   items.forEach((it, i) => list.append(el("li", {},
     el("label", {},
-      el("input", { type: "checkbox", checked: true, "data-i": i }),
+      el("input", { type: "checkbox", checked: true, "data-i": i, onchange: syncShopAll }),
       el("span", {}, it.name + (it.dishes.length > 1 ? ` (${it.dishes.length}×)` : "")),
       el("small", { class: "muted" }, " für " + [...new Set(it.dishes)].join(", ")),
     ))));
@@ -299,9 +304,24 @@ function renderShop() {
   $("#bringInfo").textContent = ok ? "" : "Bring! ist noch nicht konfiguriert (siehe Doku).";
 }
 
+// „Alle“: setzt alle Zutaten; bei Teilauswahl („teilweise“) werden alle angehakt.
+function toggleShopAll(e) {
+  for (const c of document.querySelectorAll("#shopList input[data-i]")) c.checked = e.target.checked;
+  e.target.indeterminate = false;
+}
+
+function syncShopAll() {
+  const all = $("#shopAll");
+  if (!all) return;
+  const boxes = [...document.querySelectorAll("#shopList input[data-i]")];
+  const n = boxes.filter((c) => c.checked).length;
+  all.checked = n === boxes.length;
+  all.indeterminate = n > 0 && n < boxes.length;
+}
+
 async function sendBring() {
   const items = shopItems();
-  const chosen = [...document.querySelectorAll("#shopList input:checked")].map((c) => items[Number(c.dataset.i)]);
+  const chosen = [...document.querySelectorAll("#shopList input[data-i]:checked")].map((c) => items[Number(c.dataset.i)]);
   if (!chosen.length) return toast("Nichts ausgewählt");
   const btn = $("#btnSendBring");
   btn.disabled = true;
